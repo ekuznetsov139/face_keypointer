@@ -596,26 +596,10 @@ def keypointer_to_xy(output, flags=0):
 
     refine = True
 
-    # refine=True, 0: 52.07%   55.48%
-    # refine=True, 2: 49.67%   57.23%
-
-    # refine=False, -1: 52.30%
-    # refine=False, 0: 52.42%   56.02%
-    # refine=False, 1: 51.37%   56.76%
-    # refine=False, 2: 49.43%   56.96%
-
-    # Flipped input:
-
-    # 0: 48.97
-    # 1: 48.93
-    # 2: 48.27
-
     if refine:
         #v = torch.nn.functional.pad(v, (1,1,1,1,0,0,0,0), mode='constant')
         v = v.detach().cpu().numpy()
         v = np.pad(v, ((0,0),(0,0),(1,1),(1,1)), mode='constant')
-
-        # Q: If v.shape is [1, 46, 66, 66] and predictions_x/predictions_y is [1,46], how do I index into v to get the right values? I expect v00 to have shape [1,46].
 
         v00 = v[np.arange(v.shape[0])[:,None], np.arange(v.shape[1])[None,:],predictions_y+1, predictions_x+1]
         v0p = v[np.arange(v.shape[0])[:,None], np.arange(v.shape[1])[None,:],predictions_y+1, predictions_x+2]
